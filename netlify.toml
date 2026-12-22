@@ -1,0 +1,27 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # mammoth (Word to text for the AI document check) is shipped as a normal dependency rather than bundled
+  external_node_modules = ["mammoth"]
+
+# Raises each active retainer's monthly invoice on its billing day (06:00 UTC = 07:00 Lagos)
+[functions."retainer-invoices"]
+  schedule = "0 6 * * *"
+
+# Sends the day's client reminders, Monday to Friday (08:00 UTC = 09:00 Lagos; Lagos has no daylight saving)
+[functions."chase-clients"]
+  schedule = "0 8 * * 1-5"
+
+# Security headers for the whole portal
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.flutterwave.com"

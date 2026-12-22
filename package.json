@@ -1,0 +1,11 @@
+{
+  "name": "three-pillars-portal",
+  "private": true,
+  "version": "2.18.0",
+  "description": "Three Pillars Legal client portal and firm desk (clients.3pillarslegal.com)",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@supabase/supabase-js": "2.45.4",
+    "mammoth": "1.8.0"
+  }
+}
